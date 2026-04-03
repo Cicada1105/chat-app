@@ -33,7 +33,8 @@ function initSocketConnection(io) {
     });
     socket.on('message',(data) => {
       let { message } = data;
-      socket.to(roomID).emit('newMessage',{ 
+      socket.to(roomID).emit('newMessage',{
+        id: currentUser['id'],
         message: currentUser['username'].concat(': ',message)
       });
     })
