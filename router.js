@@ -80,7 +80,7 @@ Router.post('/login', [authenticateUser], (req,res) => {
     const userID = req.id;
     const token = generateUserToken({ id: userID });
     // Set web token as cookie
-    res.cookie('uci',token);
+    res.cookie('uci',token, { httpOnly: true });
 
     displayToConsole(`User logging in: "${userID}"`);
 
