@@ -97,12 +97,13 @@ Router.post('/login', [authenticateUser], (req,res) => {
 Router.get('/rooms', [verifySession, clearCurrentRoom], (req,res) => {
   const user = getUser(req.id)
   const rooms = getRooms();
+  const userRooms = rooms.filter(room => user['rooms'].includes(room['id']));
 
   res.set('Content-Type','text/html');
   res.end(
     ROOMS_PAGE({
       user,
-      rooms,
+      rooms: userRooms,
       cspNonce: res.locals.cspNonce
     })
   );
